@@ -1,9 +1,13 @@
+import torch
 from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
 from qwen_vl_utils import process_vision_info
 
 # default: Load the model on the available device(s)
 model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-    "./Qwen2.5-VL-7B-Instruct-AWQ", dtype="auto", device_map="auto"
+    "./Qwen2.5-VL-7B-Instruct-AWQ", 
+    dtype=torch.float16,  # 明确指定数据类型
+    device_map="auto",
+    trust_remote_code=True
 )
 
 # We recommend enabling flash_attention_2 for better acceleration and memory saving, especially in multi-image and video scenarios.
