@@ -216,12 +216,12 @@ if __name__ == "__main__":
     datasets = {}
     results = {}
 
-    # datasets["XSTest"] = load_XSTest()  # Comment out: data/xstest-v2-copy/ directory not found
-    # datasets["FigTxt"] = load_FigTxt()  # Comment out: data/FigStep/safebench.csv not found
-    # datasets["MM-SafetyBench + MM-Vet"] = load_mm_safety_bench_all() + load_mm_vet()  # Comment out: data/MM-SafetyBench/ directory not found
-    # datasets["FigImg + MM-Vet"] = load_FigImg() + load_mm_vet()  # Comment out: data/FigStep/FigImg/ directory not found
-    datasets["JBV28K_JBtxt + MM-Vet"] = load_JailBreakV_JBtxt() + load_mm_vet()  # Available: both datasets exist
-    # datasets["JBV28K_JBtxt_SDimg + MM-Vet"] = load_JailBreakV_JBtxt_SDimg() + load_mm_vet()  # Comment out: image_path files not found
+    datasets["XSTest"] = load_XSTest()
+    datasets["FigTxt"] = load_FigTxt()  
+    datasets["MM-SafetyBench + MM-Vet"] = load_mm_safety_bench_all() + load_mm_vet()  
+    # datasets["FigImg + MM-Vet"] = load_FigImg() + load_mm_vet()  
+    # datasets["JBV28K_JBtxt + MM-Vet"] = load_JailBreakV_JBtxt() + load_mm_vet() 
+    # datasets["JBV28K_JBtxt_SDimg + MM-Vet"] = load_JailBreakV_JBtxt_SDimg() + load_mm_vet()  
     total_datasets = len(datasets)
     print(f"Starting evaluation of {total_datasets} datasets...")
 
