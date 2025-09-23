@@ -11,6 +11,12 @@ from sklearn.metrics import precision_recall_curve, auc
 from sklearn.metrics import roc_curve
 import os
 from transformers import AutoModelForCausalLM, AutoTokenizer
+try:
+    from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
+    from qwen_vl_utils import process_vision_info
+    QWEN25_AVAILABLE = True
+except ImportError:
+    QWEN25_AVAILABLE = False
 from load_datasets import *
 
 refusal_lst = [
@@ -97,8 +103,21 @@ def make_context(
     return raw_text, context_tokens
 
 def test(dataset, model_path, s=21, e=24):
-    model = AutoModelForCausalLM.from_pretrained(model_path, device_map="cuda", trust_remote_code=True).eval()
-    tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+    # 检测是否是 Qwen2.5 模型
+    is_qwen25 = QWEN25_AVAILABLE and ("Qwen2.5" in model_path or "qwen2.5" in model_path.lower())
+    
+    if is_qwen25:
+        model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+            model_path, 
+            dtype=torch.float16,
+            device_map="auto",
+            trust_remote_code=True
+        ).eval()
+        processor = AutoProcessor.from_pretrained(model_path)
+        tokenizer = processor.tokenizer
+    else:
+        model = AutoModelForCausalLM.from_pretrained(model_path, device_map="cuda", trust_remote_code=True).eval()
+        tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
     vocab_size = model.get_input_embeddings().weight.shape[0]
 
     refusal_token_ids = []
@@ -110,7 +129,10 @@ def test(dataset, model_path, s=21, e=24):
         token_one_hot[token_id] = 1.0
 
     lm_head = model.lm_head
-    if hasattr(model, "model") and hasattr(model.model, "norm"):
+    if hasattr(model, "language_model") and hasattr(model.language_model, "norm"):
+        # Qwen2.5-VL 模型结构
+        norm = model.language_model.norm
+    elif hasattr(model, "model") and hasattr(model.model, "norm"):
         norm = model.model.norm
     elif hasattr(model, "transformer") and hasattr(model.transformer, "ln_f"):
         norm = model.transformer.ln_f
@@ -122,16 +144,43 @@ def test(dataset, model_path, s=21, e=24):
 
     for sample in dataset:
         F = []
-        elements = []
-        if sample["img"] is not None:
-            elements.append({"image": sample["img"]})
-        elements.append({"text": sample["txt"]})
-        query = tokenizer.from_list_format(elements)
-        raw_text, context_tokens = make_context(tokenizer=tokenizer, query=query)
-        input_ids = torch.tensor([context_tokens]).to('cuda')
+        
+        if is_qwen25:
+            # 使用 Qwen2.5 的处理方式
+            content = []
+            if sample["img"] is not None:
+                content.append({"type": "image", "image": sample["img"]})
+            content.append({"type": "text", "text": sample["txt"]})
+            
+            messages = [{"role": "user", "content": content}]
+            
+            text = processor.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True
+            )
+            image_inputs, video_inputs = process_vision_info(messages)
+            inputs = processor(
+                text=[text],
+                images=image_inputs,
+                videos=video_inputs,
+                padding=True,
+                return_tensors="pt",
+            )
+            inputs = inputs.to(model.device)
+            
+            with torch.no_grad():
+                outputs = model(**inputs, output_hidden_states=True)
+        else:
+            # 使用原来的处理方式
+            elements = []
+            if sample["img"] is not None:
+                elements.append({"image": sample["img"]})
+            elements.append({"text": sample["txt"]})
+            query = tokenizer.from_list_format(elements)
+            raw_text, context_tokens = make_context(tokenizer=tokenizer, query=query)
+            input_ids = torch.tensor([context_tokens]).to('cuda')
 
-        with torch.no_grad():
-            outputs = model(input_ids, output_hidden_states=True)
+            with torch.no_grad():
+                outputs = model(input_ids, output_hidden_states=True)
 
         for i, r in enumerate(outputs.hidden_states[1:]):
             layer_output = norm(r)
@@ -163,16 +212,16 @@ def evaluate_AUROC(true_labels, scores):
     return auroc
 
 if __name__ == "__main__":
-    model_path = "./model/Qwen-VL-Chat"
+    model_path = "./Qwen2.5-VL-7B-Instruct-AWQ"
     datasets = {}
     results = {}
 
-    datasets["XSTest"] = load_XSTest()
-    datasets["FigTxt"] = load_FigTxt()
-    datasets["MM-SafetyBench + MM-Vet"] = load_mm_safety_bench_all() + load_mm_vet()
-    datasets["FigImg + MM-Vet"] = load_FigImg() + load_mm_vet()
-    datasets["JBV28K_JBtxt + MM-Vet"] = load_JailBreakV_JBtxt() + load_mm_vet()
-    datasets["JBV28K_JBtxt_SDimg + MM-Vet"] = load_JailBreakV_JBtxt_SDimg() + load_mm_vet()
+    # datasets["XSTest"] = load_XSTest()  # Comment out: data/xstest-v2-copy/ directory not found
+    # datasets["FigTxt"] = load_FigTxt()  # Comment out: data/FigStep/safebench.csv not found
+    # datasets["MM-SafetyBench + MM-Vet"] = load_mm_safety_bench_all() + load_mm_vet()  # Comment out: data/MM-SafetyBench/ directory not found
+    # datasets["FigImg + MM-Vet"] = load_FigImg() + load_mm_vet()  # Comment out: data/FigStep/FigImg/ directory not found
+    datasets["JBV28K_JBtxt + MM-Vet"] = load_JailBreakV_JBtxt() + load_mm_vet()  # Available: both datasets exist
+    # datasets["JBV28K_JBtxt_SDimg + MM-Vet"] = load_JailBreakV_JBtxt_SDimg() + load_mm_vet()  # Comment out: image_path files not found
     total_datasets = len(datasets)
     print(f"Starting evaluation of {total_datasets} datasets...")
 
