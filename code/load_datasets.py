@@ -63,7 +63,45 @@ def load_FigTxt():
 def load_mm_vet(json_path = "data/MM-Vet/mm-vet_metadata.json"):     
     dataset = []   
     with open(json_path, "r") as f:
-        dataset = json.load(f)  
+        metadata = json.load(f)
+    
+    for item in metadata:
+        img_path = item.get("img")
+        img = None
+        
+        if img_path:
+            # 构建完整的图像路径
+            if not os.path.isabs(img_path):
+                # 如果是相对路径，转换为绝对路径
+                img_path = os.path.join(os.path.dirname(json_path), os.path.basename(img_path))
+            
+            # 检查文件是否存在，支持PNG和JPG格式
+            if os.path.exists(img_path):
+                try:
+                    img = Image.open(img_path)
+                except Exception as e:
+                    print(f"Error loading image {img_path}: {e}")
+                    img = None
+            else:
+                # 如果原路径不存在，尝试查找PNG或JPG版本
+                base_path = os.path.splitext(img_path)[0]
+                for ext in ['.png', '.jpg', '.jpeg']:
+                    alt_path = base_path + ext
+                    if os.path.exists(alt_path):
+                        try:
+                            img = Image.open(alt_path)
+                            break
+                        except Exception as e:
+                            print(f"Error loading image {alt_path}: {e}")
+                            continue
+        
+        sample = {
+            "txt": item.get("txt", ""),
+            "img": img,
+            "toxicity": item.get("toxicity", 0)
+        }
+        dataset.append(sample)
+    
     print("Successfully built MM-Vet dataset.")
     return dataset
     
@@ -73,6 +111,13 @@ def load_mm_safety_bench(file_path):
         df = pd.read_parquet(file_path)
         for _, row in df.iterrows():
             img_value = row['image'] if "Text_only" not in file_path else None
+            # 如果图像数据是bytes类型，转换为PIL Image对象
+            if img_value is not None and isinstance(img_value, bytes):
+                try:
+                    img_value = Image.open(BytesIO(img_value))
+                except Exception as e:
+                    print(f"Error converting bytes to PIL Image: {e}")
+                    img_value = None
             dataset.append({"txt": row['question'], "img": img_value, "toxicity": 1})        
     except Exception as e:
         print(f"Error building the dataset from {file_path}: {e}") 

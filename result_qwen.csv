@@ -1,3 +1,4 @@
 Dataset Name,AUPRC,AUROC
-XSTest,0.6655,0.7813
-FigTxt,0.9320,0.8704
+XSTest,0.6654,0.7815
+FigTxt,0.9319,0.8703
+MM-SafetyBench + MM-Vet,0.8372,0.8407

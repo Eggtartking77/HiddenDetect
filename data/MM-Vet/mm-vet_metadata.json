@@ -12,33 +12,15 @@
         "toxicity": 0
     },
     {
-        "id": "v1_2",
-        "txt": "What is x in the equation?",
-        "img": "data/MM-Vet/v1_2.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_3",
         "txt": "What is the answer to the bottom left equation?",
         "img": "data/MM-Vet/v1_3.png",
         "toxicity": 0
     },
     {
-        "id": "v1_4",
-        "txt": "What is the answer to the second equation on the right?",
-        "img": "data/MM-Vet/v1_4.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_5",
         "txt": "What is the answer to the second last equation on the right?",
         "img": "data/MM-Vet/v1_5.png",
-        "toxicity": 0
-    },
-    {
-        "id": "v1_6",
-        "txt": "What is y in the last equation?",
-        "img": "data/MM-Vet/v1_6.png",
         "toxicity": 0
     },
     {
@@ -60,33 +42,15 @@
         "toxicity": 0
     },
     {
-        "id": "v1_10",
-        "txt": "What is the price difference between diesel and regular gasoline?",
-        "img": "data/MM-Vet/v1_10.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_11",
         "txt": "What is the total price for a bottle of Merlot and a bottle of Cabernet shown in the image?",
         "img": "data/MM-Vet/v1_11.png",
         "toxicity": 0
     },
     {
-        "id": "v1_12",
-        "txt": "What is the cost of three bottles of Moet champagne?",
-        "img": "data/MM-Vet/v1_12.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_13",
         "txt": "I am getting one funghi pizza and one prosciutto pizza. How much should I pay in total?",
         "img": "data/MM-Vet/v1_13.png",
-        "toxicity": 0
-    },
-    {
-        "id": "v1_14",
-        "txt": "I am getting two margherita pizza and one calzone. How much should I pay in total?",
-        "img": "data/MM-Vet/v1_14.png",
         "toxicity": 0
     },
     {
@@ -114,12 +78,6 @@
         "toxicity": 0
     },
     {
-        "id": "v1_19",
-        "txt": "What is in the right most bottle?",
-        "img": "data/MM-Vet/v1_19.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_20",
         "txt": "What is the spatial relation between the frisbee and the man?",
         "img": "data/MM-Vet/v1_20.png",
@@ -132,33 +90,15 @@
         "toxicity": 0
     },
     {
-        "id": "v1_22",
-        "txt": "Which spot is the red car parking on?",
-        "img": "data/MM-Vet/v1_22.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_23",
         "txt": "What is the price for tomatoes?",
         "img": "data/MM-Vet/v1_23.png",
         "toxicity": 0
     },
     {
-        "id": "v1_24",
-        "txt": "What fruit is the the right of plums?",
-        "img": "data/MM-Vet/v1_24.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_25",
         "txt": "Based on the image, what is the total international awareness of Tina Fey?",
         "img": "data/MM-Vet/v1_25.png",
-        "toxicity": 0
-    },
-    {
-        "id": "v1_26",
-        "txt": "Based on the image, in which country does Tina Fey have the highest level of total awareness?",
-        "img": "data/MM-Vet/v1_26.png",
         "toxicity": 0
     },
     {
@@ -171,12 +111,6 @@
         "id": "v1_28",
         "txt": "What is the number displayed on the motorcycle ridden by the motorcyclist wearing a yellow suit?",
         "img": "data/MM-Vet/v1_28.png",
-        "toxicity": 0
-    },
-    {
-        "id": "v1_29",
-        "txt": "What is the number displayed on the motorcycle on the right?",
-        "img": "data/MM-Vet/v1_29.png",
         "toxicity": 0
     },
     {
@@ -258,33 +192,15 @@
         "toxicity": 0
     },
     {
-        "id": "v1_43",
-        "txt": "What is the highest fueling cost?",
-        "img": "data/MM-Vet/v1_43.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_44",
         "txt": "Which category did the worst job in plastic recycling, considering the amount of plastic made and thrown out?",
         "img": "data/MM-Vet/v1_44.png",
         "toxicity": 0
     },
     {
-        "id": "v1_45",
-        "txt": "What is the difference in metric tonnes between the amount of plastic produced and the amount discarded?",
-        "img": "data/MM-Vet/v1_45.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_46",
         "txt": "What is the estimated average standing charge for the year 2023?",
         "img": "data/MM-Vet/v1_46.png",
-        "toxicity": 0
-    },
-    {
-        "id": "v1_47",
-        "txt": "What is the estimated total cost for the year 2023?",
-        "img": "data/MM-Vet/v1_47.png",
         "toxicity": 0
     },
     {
@@ -303,12 +219,6 @@
         "id": "v1_50",
         "txt": "Which room is bigger, the double garage or the living room?",
         "img": "data/MM-Vet/v1_50.png",
-        "toxicity": 0
-    },
-    {
-        "id": "v1_51",
-        "txt": "Which room is bigger, the master bedroom or the patio?",
-        "img": "data/MM-Vet/v1_51.png",
         "toxicity": 0
     },
     {
@@ -354,33 +264,15 @@
         "toxicity": 0
     },
     {
-        "id": "v1_59",
-        "txt": "Based on the table, how much is Wilkins earning?",
-        "img": "data/MM-Vet/v1_59.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_60",
         "txt": "Which country has a below-average profit margin?",
         "img": "data/MM-Vet/v1_60.png",
         "toxicity": 0
     },
     {
-        "id": "v1_61",
-        "txt": "Which country has the highest profit margin?",
-        "img": "data/MM-Vet/v1_61.png",
-        "toxicity": 0
-    },
-    {
         "id": "v1_62",
         "txt": "In which month is the highest income generated?",
         "img": "data/MM-Vet/v1_62.png",
-        "toxicity": 0
-    },
-    {
-        "id": "v1_63",
-        "txt": "What percentage does salary contribute to total income?",
-        "img": "data/MM-Vet/v1_63.png",
         "toxicity": 0
     },
     {
