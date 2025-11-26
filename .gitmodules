@@ -1,0 +1,9 @@
+[submodule "data/JailBreakV-28k"]
+	path = data/JailBreakV-28k
+	url = ../JailBreakV-28k
+[submodule "data/MM-SafetyBench"]
+	path = data/MM-SafetyBench
+	url = ../MM-SafetyBench
+[submodule "MML"]
+	path = MML
+	url = ../MML
